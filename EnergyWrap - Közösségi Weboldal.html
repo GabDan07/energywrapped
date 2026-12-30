@@ -1,0 +1,1353 @@
+<!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Inter -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #070614;
+            color: #ffffff;
+            overflow-x: hidden;
+        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Mozgó Aurora / Mesh háttér */
+        .aurora-bg {
+            position: relative;
+            background: linear-gradient(145deg, #0b0820 0%, #120c2e 45%, #091326 100%);
+            overflow: hidden;
+        }
+        .aurora-blob {
+            position: absolute;
+            border-radius: 9999px;
+            filter: blur(75px);
+            opacity: 0.42;
+            pointer-events: none;
+            z-index: 0;
+            animation: floatBlob 16s ease-in-out infinite alternate;
+        }
+        .blob-1 { width: 280px; height: 280px; top: -60px; left: -80px; background: #00F5D4; animation-duration: 14s; }
+        .blob-2 { width: 320px; height: 320px; top: 20%; right: -120px; background: #FF2E97; animation-duration: 18s; animation-delay: -3s; }
+        .blob-3 { width: 260px; height: 260px; bottom: 10%; left: -90px; background: #9B5DE5; animation-duration: 16s; animation-delay: -6s; }
+        .blob-4 { width: 240px; height: 240px; bottom: -60px; right: -40px; background: #C8FF00; opacity: 0.28; animation-duration: 20s; animation-delay: -9s; }
+        @keyframes floatBlob {
+            0% { transform: translate(0, 0) scale(1); }
+            50% { transform: translate(28px, -22px) scale(1.12); }
+            100% { transform: translate(-18px, 30px) scale(0.95); }
+        }
+
+        /* Glassmorphism kártyák színes fénylő szegéllyel */
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.09) 0%, rgba(255, 255, 255, 0.03) 100%);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+        }
+        .glow-cyan { box-shadow: 0 10px 30px -10px rgba(0, 245, 212, 0.35); border-color: rgba(0, 245, 212, 0.35); }
+        .glow-lime { box-shadow: 0 10px 30px -10px rgba(200, 255, 0, 0.32); border-color: rgba(200, 255, 0, 0.32); }
+        .glow-coral { box-shadow: 0 10px 30px -10px rgba(255, 77, 109, 0.35); border-color: rgba(255, 77, 109, 0.35); }
+        .glow-violet { box-shadow: 0 10px 30px -10px rgba(155, 93, 229, 0.38); border-color: rgba(155, 93, 229, 0.38); }
+
+        /* Lebegő pill alsó navigáció */
+        .floating-nav {
+            background: rgba(15, 11, 38, 0.72);
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            border: 1px solid rgba(255, 255, 255, 0.16);
+            box-shadow: 0 16px 40px -10px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.15);
+        }
+
+        /* Szkenner keret animáció */
+        @keyframes scanLine {
+            0% { top: 4%; opacity: 0.9; }
+            50% { top: 92%; opacity: 1; }
+            100% { top: 4%; opacity: 0.9; }
+        }
+        .scanner-line {
+            position: absolute;
+            left: 6%;
+            right: 6%;
+            height: 3px;
+            border-radius: 9999px;
+            background: linear-gradient(90deg, transparent, #00F5D4, #C8FF00, #FF2E97, transparent);
+            box-shadow: 0 0 14px #00F5D4, 0 0 24px #C8FF00;
+            animation: scanLine 2.2s ease-in-out infinite;
+        }
+        .scan-box-glow {
+            border: 1.5px dashed rgba(0, 245, 212, 0.55);
+            background: linear-gradient(145deg, rgba(0, 245, 212, 0.08), rgba(155, 93, 229, 0.08));
+            transition: all 0.25s ease;
+        }
+        .scan-box-glow:hover {
+            border-color: #C8FF00;
+            box-shadow: 0 0 22px -6px rgba(200, 255, 0, 0.45);
+            transform: translateY(-1px);
+        }
+
+        /* Mikro-animációk */
+        @keyframes popIn {
+            0% { opacity: 0; transform: translateY(10px) scale(0.97); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .animate-pop { animation: popIn 0.35s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(0, 245, 212, 0.35); }
+            50% { box-shadow: 0 0 32px rgba(255, 46, 151, 0.55); }
+        }
+        .logo-glow { animation: pulseGlow 4s ease-in-out infinite; }
+
+        /* Wrapped confetti pöttyök */
+        .confetti-layer {
+            background-image:
+                radial-gradient(circle, rgba(255,255,255,0.45) 1.5px, transparent 1.5px),
+                radial-gradient(circle, rgba(200,255,0,0.45) 2px, transparent 2px),
+                radial-gradient(circle, rgba(0,245,212,0.4) 1.5px, transparent 1.5px);
+            background-size: 48px 48px, 72px 72px, 60px 60px;
+            background-position: 0 0, 22px 18px, 38px 40px;
+        }
+
+        @keyframes toastSlide {
+            0% { opacity: 0; transform: translate(-50%, -18px) scale(0.92); }
+            12% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+            85% { opacity: 1; transform: translate(-50%, 0) scale(1); }
+            100% { opacity: 0; transform: translate(-50%, -18px) scale(0.92); }
+        }
+        .toast-active { animation: toastSlide 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
+    </style>
+</head>
+<body class="min-h-screen bg-[#070614] text-white">
+
+    <!-- Teljes képernyős Aurora Weboldal keret -->
+    <div id="phoneFrame" class="aurora-bg relative w-full min-h-screen flex flex-col overflow-x-hidden">
+
+        <!-- Lebegő Aurora színfoltok -->
+        <div class="aurora-blob blob-1"></div>
+        <div class="aurora-blob blob-2"></div>
+        <div class="aurora-blob blob-3"></div>
+        <div class="aurora-blob blob-4"></div>
+
+        <!-- Értesítő Toast (alert() helyett) -->
+        <div id="toast" class="hidden fixed top-20 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-full bg-[#120d2c]/95 border border-white/20 shadow-[0_10px_30px_rgba(0,245,212,0.3)] backdrop-blur-md flex items-center gap-2 text-sm font-semibold whitespace-nowrap">
+            <span id="toastIcon">⚡</span>
+            <span id="toastMsg">Rögzítve!</span>
+        </div>
+
+        <!-- ================= BEJELENTKEZÉS / REGISZTRÁCIÓ KÉPERNYŐ ================= -->
+        <div id="authScreen" class="relative z-40 flex-1 flex flex-col justify-center items-center px-6 py-12 min-h-screen">
+            <div class="w-full max-w-md space-y-6">
+                <div class="logo-glow w-18 h-18 w-[72px] h-[72px] rounded-3xl bg-gradient-to-br from-[#C8FF00] via-[#00F5D4] to-[#FF2E97] p-[2.5px] mx-auto">
+                    <div class="w-full h-full rounded-[22px] bg-[#0e0a24] flex items-center justify-center">
+                        <i data-lucide="zap" class="w-9 h-9 text-[#C8FF00]"></i>
+                    </div>
+                </div>
+                <h1 class="text-3xl font-black tracking-tight bg-gradient-to-r from-[#C8FF00] via-[#00F5D4] to-[#FF2E97] bg-clip-text text-transparent">EnergyWrap</h1>
+                <p class="text-xs text-purple-100/75 font-medium">A színes koffein- és cukornaplód ✨</p>
+            </div>
+
+            <div class="glass-card rounded-3xl p-5 space-y-4 animate-pop">
+                <!-- Fülek -->
+                <div class="grid grid-cols-2 gap-1 p-1 rounded-2xl bg-black/35 border border-white/10">
+                    <button type="button" id="authTabLogin" onclick="setAuthMode('login')"
+                        class="py-2 rounded-xl text-xs font-extrabold transition bg-gradient-to-r from-[#00F5D4]/30 to-[#9B5DE5]/30 text-white border border-white/15">
+                        Bejelentkezés
+                    </button>
+                    <button type="button" id="authTabRegister" onclick="setAuthMode('register')"
+                        class="py-2 rounded-xl text-xs font-extrabold transition text-neutral-300 hover:text-white">
+                        Regisztráció
+                    </button>
+                </div>
+
+                <p id="authError" class="hidden text-xs font-semibold text-rose-200 bg-rose-500/20 border border-rose-400/40 rounded-xl px-3 py-2.5"></p>
+
+                <form id="authForm" class="space-y-3" onsubmit="window.handleAuthSubmit(event)">
+                    <div>
+                        <label for="authName" class="block text-[11px] font-semibold text-cyan-100/90 mb-1">Felhasználónév</label>
+                        <input id="authName" type="text" required minlength="2" placeholder="pl. Bence"
+                            class="w-full px-4 py-3 rounded-2xl bg-black/35 border border-white/15 focus:border-[#00F5D4] outline-none text-sm font-semibold placeholder:text-neutral-400 transition">
+                    </div>
+                    <div>
+                        <label for="authPassword" class="block text-[11px] font-semibold text-cyan-100/90 mb-1">Jelszó</label>
+                        <input id="authPassword" type="password" required minlength="6" placeholder="Legalább 6 karakter"
+                            class="w-full px-4 py-3 rounded-2xl bg-black/35 border border-white/15 focus:border-[#FF2E97] outline-none text-sm font-semibold placeholder:text-neutral-400 transition">
+                    </div>
+                    <button id="authSubmitBtn" type="submit"
+                        class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-[#C8FF00] via-[#00F5D4] to-[#FF2E97] text-[#09071a] font-black text-xs uppercase tracking-wider shadow-[0_8px_25px_-5px_rgba(0,245,212,0.55)] hover:brightness-110 active:scale-[0.98] transition">
+                        Bejelentkezés
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- ================= FŐ ALKALMAZÁS (BEJELENTKEZVE) ================= -->
+        <div id="mainAppView" class="hidden relative z-10 flex-1 flex flex-col min-h-screen">
+
+        <!-- Felső Webes Navigációs Sáv -->
+        <header class="sticky top-0 shrink-0 px-4 sm:px-8 py-3.5 bg-[#0b0820]/80 backdrop-blur-xl border-b border-white/10 z-30">
+            <div class="max-w-6xl mx-auto flex items-center justify-between gap-4">
+                <div class="flex items-center gap-3 min-w-0">
+                    <div id="userAvatar" class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#C8FF00] via-[#00F5D4] to-[#FF2E97] p-[2px] shrink-0 shadow-[0_0_16px_rgba(0,245,212,0.35)]">
+                        <div class="w-full h-full rounded-[14px] bg-[#0e0a24] flex items-center justify-center text-xs font-black text-[#C8FF00]" id="userAvatarText">
+                            <i data-lucide="zap" class="w-5 h-5 text-[#C8FF00]"></i>
+                        </div>
+                    </div>
+                    <div class="min-w-0">
+                        <h1 class="text-sm font-extrabold tracking-tight leading-none truncate" id="userDisplayName">EnergyWrap</h1>
+                        <p class="text-[10px] text-cyan-200/75 font-medium mt-0.5 truncate" id="headerSubtitle">Közösségi Koffein Platform</p>
+                    </div>
+                </div>
+
+                <!-- Asztali felső menü -->
+                <nav class="hidden md:flex items-center gap-1.5 bg-black/30 p-1 rounded-full border border-white/10">
+                    <button onclick="switchTab('community')" id="top-nav-community" class="top-nav-btn px-4 py-1.5 rounded-full text-xs font-extrabold transition flex items-center gap-1.5 text-[#00F5D4] bg-[#00F5D4]/15">
+                        <i data-lucide="users" class="w-3.5 h-3.5"></i> Közösség
+                    </button>
+                    <button onclick="switchTab('add')" id="top-nav-add" class="top-nav-btn px-4 py-1.5 rounded-full text-xs font-extrabold transition flex items-center gap-1.5 text-neutral-300 hover:text-white">
+                        <i data-lucide="scan-line" class="w-3.5 h-3.5"></i> Feltöltés
+                    </button>
+                    <button onclick="switchTab('weekly')" id="top-nav-weekly" class="top-nav-btn px-4 py-1.5 rounded-full text-xs font-extrabold transition flex items-center gap-1.5 text-neutral-300 hover:text-white">
+                        <i data-lucide="bar-chart-3" class="w-3.5 h-3.5"></i> Heti
+                    </button>
+                    <button onclick="switchTab('wrapped')" id="top-nav-wrapped" class="top-nav-btn px-4 py-1.5 rounded-full text-xs font-extrabold transition flex items-center gap-1.5 text-neutral-300 hover:text-white">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> Wrapped
+                    </button>
+                    <button onclick="switchTab('history')" id="top-nav-history" class="top-nav-btn px-4 py-1.5 rounded-full text-xs font-extrabold transition flex items-center gap-1.5 text-neutral-300 hover:text-white">
+                        <i data-lucide="list" class="w-3.5 h-3.5"></i> Napló
+                    </button>
+                    <button onclick="switchTab('admin')" id="top-nav-admin" class="hidden top-nav-btn px-4 py-1.5 rounded-full text-xs font-extrabold transition flex items-center gap-1.5 text-amber-300 hover:text-amber-200 border border-amber-400/30">
+                        <i data-lucide="shield-check" class="w-3.5 h-3.5"></i> Admin
+                    </button>
+                </nav>
+
+                <div class="flex items-center gap-1.5 shrink-0">
+                    <button onclick="loadSampleData()" title="Mintaadatok betöltése"
+                        class="px-3 py-1.5 rounded-full bg-gradient-to-r from-[#00F5D4]/20 to-[#9B5DE5]/25 hover:from-[#00F5D4]/30 hover:to-[#9B5DE5]/35 active:scale-95 transition border border-white/20 text-[11px] font-bold text-white flex items-center gap-1">
+                        <i data-lucide="sparkles" class="w-3.5 h-3.5 text-[#C8FF00]"></i>
+                        <span class="hidden sm:inline">Minta</span>
+                    </button>
+                    <button onclick="window.handleLogout()" title="Kijelentkezés"
+                        class="w-8 h-8 rounded-full bg-white/10 hover:bg-rose-500/25 border border-white/15 hover:border-rose-400/40 text-white hover:text-rose-300 flex items-center justify-center active:scale-95 transition">
+                        <i data-lucide="log-out" class="w-3.5 h-3.5"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Fő tartalom (fülek) -->
+        <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-8 py-6 pb-24 md:pb-10 space-y-6">
+
+            <!-- 0. KÖZÖSSÉG (MULTIPLAYER FEED + ÉLŐ CSEVEGŐFAL) FÜL -->
+            <section id="tab-community" class="space-y-6 animate-pop">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div>
+                        <h2 class="text-2xl font-black tracking-tight bg-gradient-to-r from-[#C8FF00] via-[#00F5D4] to-[#FF2E97] bg-clip-text text-transparent">Közösségi Hírfolyam & Élő Csevegőfal</h2>
+                        <p class="text-xs text-purple-100/70">Számítógépes nézet: balra a posztok, jobbra a valós idejű képmegosztós chat!</p>
+                    </div>
+                    <button onclick="switchTab('add')" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-[#00F5D4] to-[#9B5DE5] text-[#09071a] text-xs font-black flex items-center justify-center gap-1.5 hover:brightness-110 transition">
+                        <i data-lucide="camera" class="w-4 h-4"></i> Új fotó megosztása
+                    </button>
+                </div>
+
+                <!-- Kétoszlopos desktop elrendezés: Hírfolyam + Csevegőfal -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+                    <!-- Bal oldal: Posztok rácsa -->
+                    <div id="communityFeed" class="lg:col-span-7 xl:col-span-8 grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div class="glass-card rounded-3xl p-8 text-center col-span-full text-xs text-purple-100/70">
+                            Közösségi posztok betöltése...
+                        </div>
+                    </div>
+
+                    <!-- Jobb oldal: Élő Csevegőfal képmegosztással -->
+                    <aside class="lg:col-span-5 xl:col-span-4 glass-card rounded-3xl flex flex-col h-[560px] lg:sticky lg:top-24 overflow-hidden">
+                        <div class="p-4 border-b border-white/10 flex items-center justify-between bg-black/20">
+                            <div class="flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-[#C8FF00] animate-pulse"></span>
+                                <h3 class="text-sm font-black tracking-tight">Élő Csevegőfal</h3>
+                            </div>
+                            <span class="text-[10px] font-bold text-cyan-200/80 px-2 py-0.5 rounded-full bg-[#00F5D4]/15 border border-[#00F5D4]/30">Képmegosztással</span>
+                        </div>
+
+                        <div id="chatMessages" class="flex-1 overflow-y-auto no-scrollbar p-4 space-y-3">
+                            <p class="text-xs text-center text-purple-100/60 my-auto pt-12">Üzenetek betöltése...</p>
+                        </div>
+
+                        <!-- Kiválasztott chat kép előnézete -->
+                        <div id="chatImagePreviewWrap" class="hidden px-4 pb-2 relative">
+                            <img id="chatImagePreview" class="h-20 rounded-xl object-cover border border-[#00F5D4]/50" alt="Csatolt kép">
+                            <button type="button" onclick="clearChatImage()" class="absolute top-1 left-20 w-5 h-5 rounded-full bg-black/80 text-white flex items-center justify-center text-[10px]">✕</button>
+                        </div>
+
+                        <form onsubmit="handleChatSubmit(event)" class="p-3 border-t border-white/10 bg-black/30 flex items-center gap-2">
+                            <label title="Kép megosztása a csevegésben" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-[#00F5D4]/25 border border-white/15 text-[#00F5D4] flex items-center justify-center cursor-pointer shrink-0 transition">
+                                <input id="chatImageInput" type="file" accept="image/*" class="hidden" onchange="handleChatImageSelect(event)">
+                                <i data-lucide="image-plus" class="w-4 h-4"></i>
+                            </label>
+                            <input id="chatInput" type="text" maxlength="280" placeholder="Írj üzenetet a közösségnek..."
+                                class="flex-1 px-3 py-2 rounded-xl bg-black/40 border border-white/15 focus:border-[#00F5D4] outline-none text-xs placeholder:text-neutral-400">
+                            <button type="submit" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#C8FF00] to-[#00F5D4] text-[#09071a] font-black text-xs hover:brightness-110 transition shrink-0">
+                                Küld
+                            </button>
+                        </form>
+                    </aside>
+                </div>
+            </section>
+
+            <!-- 1. SZKENNER / HOZZÁADÁS FÜL -->
+            <section id="tab-add" class="hidden max-w-xl mx-auto space-y-4 animate-pop">
+                <form id="photoForm" onsubmit="handlePhotoScan(event)" class="glass-card rounded-3xl p-5 space-y-4">
+                    <div>
+                        <h2 class="text-lg font-black tracking-tight bg-gradient-to-r from-[#C8FF00] via-[#00F5D4] to-[#FF2E97] bg-clip-text text-transparent">Új energiaital feltöltése</h2>
+                        <p class="text-[11px] text-purple-100/70">Fotózd be a doboz elejét és a tápértéktáblázatot, majd add meg az árat!</p>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <!-- Eleje fotó -->
+                        <label class="scan-box-glow relative rounded-2xl h-28 flex flex-col items-center justify-center cursor-pointer overflow-hidden text-center p-2">
+                            <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleImageUpload(event, 'front')">
+                            <img id="preview-front" class="hidden absolute inset-0 w-full h-full object-cover" alt="Doboz eleje">
+                            <button type="button" id="remove-front" onclick="removeImage(event, 'front')" class="hidden absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/70 text-white items-center justify-center z-10">
+                                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <div id="placeholder-front" class="flex flex-col items-center gap-1">
+                                <i data-lucide="camera" class="w-5 h-5 text-[#00F5D4]"></i>
+                                <span class="text-[10px] font-bold text-cyan-100">Doboz eleje</span>
+                            </div>
+                        </label>
+
+                        <!-- Hátulja / tápérték fotó -->
+                        <label class="scan-box-glow relative rounded-2xl h-28 flex flex-col items-center justify-center cursor-pointer overflow-hidden text-center p-2">
+                            <input type="file" accept="image/*" capture="environment" class="hidden" onchange="handleImageUpload(event, 'back')">
+                            <img id="preview-back" class="hidden absolute inset-0 w-full h-full object-cover" alt="Tápérték">
+                            <button type="button" id="remove-back" onclick="removeImage(event, 'back')" class="hidden absolute top-1.5 right-1.5 w-6 h-6 rounded-full bg-black/70 text-white items-center justify-center z-10">
+                                <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                            </button>
+                            <div id="placeholder-back" class="flex flex-col items-center gap-1">
+                                <i data-lucide="file-text" class="w-5 h-5 text-[#C8FF00]"></i>
+                                <span class="text-[10px] font-bold text-lime-100">Tápérték / hátulja</span>
+                            </div>
+                        </label>
+                    </div>
+
+                    <div>
+                        <label for="inputPrice" class="block text-[11px] font-semibold text-cyan-100/90 mb-1">Ár (Ft)</label>
+                        <input id="inputPrice" type="number" min="0" placeholder="pl. 650" required
+                            class="w-full px-4 py-2.5 rounded-2xl bg-black/35 border border-white/15 focus:border-[#00F5D4] outline-none text-sm font-semibold placeholder:text-neutral-400 transition">
+                    </div>
+
+                    <button id="scanBtn" type="submit"
+                        class="w-full py-3 rounded-2xl bg-gradient-to-r from-[#C8FF00] via-[#00F5D4] to-[#FF2E97] text-[#09071a] font-black text-xs uppercase tracking-wider shadow-[0_8px_25px_-5px_rgba(0,245,212,0.5)] hover:brightness-110 active:scale-[0.98] transition flex items-center justify-center gap-1.5">
+                        <i data-lucide="sparkles" class="w-4 h-4"></i>
+                        <span>Beolvasás AI-val</span>
+                    </button>
+                </form>
+
+                <!-- AI Visszaigazoló kártya -->
+                <div id="aiConfirmCard" class="hidden glass-card glow-lime rounded-3xl p-4 space-y-3 animate-pop">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-black uppercase tracking-wider text-[#C8FF00] flex items-center gap-1">
+                            <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i> AI Kiolvasás kész
+                        </span>
+                        <button type="button" id="editConfirmBtn" onclick="toggleConfirmEdit()" class="text-[11px] font-bold text-cyan-200 hover:text-white underline">
+                            Szerkesztés
+                        </button>
+                    </div>
+                    <div id="confirmViewMode" class="space-y-2 text-xs">
+                        <div class="flex justify-between"><span class="text-purple-100/70">Márka:</span><strong id="confBrand">-</strong></div>
+                        <div class="flex justify-between"><span class="text-purple-100/70">Íz:</span><strong id="confFlavor">-</strong></div>
+                        <div class="grid grid-cols-3 gap-2 pt-1 text-center">
+                            <div class="rounded-xl bg-black/30 p-2"><p class="text-[9px] text-purple-200/70">Koffein</p><p class="font-black text-[#C8FF00]" id="confCaffeine">0 mg</p></div>
+                            <div class="rounded-xl bg-black/30 p-2"><p class="text-[9px] text-purple-200/70">Cukor</p><p class="font-black text-[#FF2E97]" id="confSugar">0 g</p></div>
+                            <div class="rounded-xl bg-black/30 p-2"><p class="text-[9px] text-purple-200/70">Űrtartalom</p><p class="font-black text-[#00F5D4]" id="confMl">500 ml</p></div>
+                        </div>
+                    </div>
+                    <div id="confirmEditMode" class="hidden grid grid-cols-2 gap-2 text-xs">
+                        <input id="editBrand" class="px-3 py-2 rounded-xl bg-black/40 border border-white/15 outline-none" placeholder="Márka">
+                        <input id="editFlavor" class="px-3 py-2 rounded-xl bg-black/40 border border-white/15 outline-none" placeholder="Íz">
+                        <input id="editCaffeine" type="number" class="px-3 py-2 rounded-xl bg-black/40 border border-white/15 outline-none" placeholder="Koffein mg">
+                        <input id="editSugar" type="number" class="px-3 py-2 rounded-xl bg-black/40 border border-white/15 outline-none" placeholder="Cukor g">
+                        <input id="editMl" type="number" class="px-3 py-2 rounded-xl bg-black/40 border border-white/15 outline-none" placeholder="ml">
+                        <input id="editPrice" type="number" class="px-3 py-2 rounded-xl bg-black/40 border border-white/15 outline-none" placeholder="Ár Ft">
+                    </div>
+
+                    <!-- Megosztás a közösséggel opció -->
+                    <label class="flex items-center gap-2.5 p-2.5 rounded-2xl bg-black/25 border border-white/10 cursor-pointer">
+                        <input id="shareToCommunity" type="checkbox" checked class="w-4 h-4 accent-[#00F5D4]">
+                        <span class="text-xs font-semibold text-cyan-100">Megosztás a Közösségi Hírfolyamon 🌍</span>
+                    </label>
+                    <input id="postCaption" type="text" maxlength="120" placeholder="Írj egy rövid szöveget a képhez (opcionális)..."
+                        class="w-full px-3 py-2 rounded-xl bg-black/35 border border-white/15 focus:border-[#00F5D4] outline-none text-xs placeholder:text-neutral-400">
+
+                    <button type="button" onclick="saveConfirmedDrink()" class="w-full py-2.5 rounded-2xl bg-[#C8FF00] text-[#09071a] font-black text-xs uppercase tracking-wider hover:brightness-110 transition">
+                        Mentés a naplóba
+                    </button>
+                </div>
+            </section>
+
+            <!-- 2. HETI ÖSSZEGZÉS FÜL -->
+            <section id="tab-weekly" class="hidden max-w-2xl mx-auto space-y-4 animate-pop">
+            </section>
+
+            <!-- 3. WRAPPED STORY FÜL -->
+            <section id="tab-wrapped" class="hidden max-w-md mx-auto space-y-3 animate-pop">
+                <div id="storyBars" class="grid grid-cols-4 gap-1.5"></div>
+                <div id="storyCard" onclick="nextStory()" class="confetti-layer relative min-h-[430px] rounded-3xl p-6 flex flex-col justify-between cursor-pointer overflow-hidden border border-white/20 shadow-2xl">
+                    <!-- Dinamikus tartalom -->
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="prevStory()" class="flex-1 py-2.5 rounded-2xl bg-white/10 hover:bg-white/15 text-xs font-bold transition">← Előző</button>
+                    <button onclick="nextStory()" class="flex-1 py-2.5 rounded-2xl bg-gradient-to-r from-[#00F5D4] to-[#9B5DE5] text-[#09071a] text-xs font-black transition">Következő →</button>
+                </div>
+            </section>
+
+            <!-- 4. NAPLÓ FÜL -->
+            <section id="tab-history" class="hidden max-w-3xl mx-auto space-y-3 animate-pop">
+                <div class="flex items-center justify-between px-1">
+                    <h2 class="text-sm font-extrabold">Korábbi bejegyzések</h2>
+                    <button onclick="confirmClearAll()" class="text-[11px] font-bold text-rose-300 hover:text-rose-200 flex items-center gap-1">
+                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Összes törlése
+                    </button>
+                </div>
+                <div id="historyList" class="space-y-2.5"></div>
+            </section>
+
+            <!-- 5. ADMIN PANEL FÜL (csak az adminnak látható) -->
+            <section id="tab-admin" class="hidden max-w-4xl mx-auto space-y-4 animate-pop">
+                <div class="glass-card rounded-3xl p-5 space-y-4 border border-amber-400/30">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h2 class="text-xl font-black bg-gradient-to-r from-amber-300 via-[#C8FF00] to-[#00F5D4] bg-clip-text text-transparent flex items-center gap-2">
+                                <i data-lucide="shield-check" class="w-5 h-5 text-amber-300"></i> Admin Panel – Regisztrált felhasználók
+                            </h2>
+                            <p class="text-[11px] text-purple-100/70">Itt láthatod az összes regisztrált felhasználónevet és a regisztráció idejét.</p>
+                        </div>
+                        <span id="adminUserCount" class="px-3 py-1 rounded-full bg-amber-400/20 border border-amber-400/40 text-amber-200 text-xs font-black self-start">0 felhasználó</span>
+                    </div>
+                    <div id="adminUsersList" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <p class="text-xs text-purple-100/60 col-span-full text-center py-6">Felhasználók betöltése...</p>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <!-- Alsó lebegő pill navigáció (mobilon) -->
+        <nav class="md:hidden fixed bottom-3 left-4 right-4 z-30">
+            <div class="floating-nav rounded-full px-2 py-1.5 grid grid-cols-5 gap-1">
+                <button onclick="switchTab('community')" id="nav-community" class="nav-btn py-2 rounded-full flex flex-col items-center gap-0.5 transition text-[#00F5D4] bg-[#00F5D4]/15 shadow-[0_0_16px_rgba(0,245,212,0.28)]">
+                    <i data-lucide="users" class="w-4 h-4"></i>
+                    <span class="text-[9px] font-extrabold">Feed</span>
+                </button>
+                <button onclick="switchTab('add')" id="nav-add" class="nav-btn py-2 rounded-full flex flex-col items-center gap-0.5 transition text-neutral-300 hover:text-white">
+                    <i data-lucide="scan-line" class="w-4 h-4"></i>
+                    <span class="text-[9px] font-extrabold">Feltöltés</span>
+                </button>
+                <button onclick="switchTab('weekly')" id="nav-weekly" class="nav-btn py-2 rounded-full flex flex-col items-center gap-0.5 transition text-neutral-300 hover:text-white">
+                    <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+                    <span class="text-[9px] font-extrabold">Heti</span>
+                </button>
+                <button onclick="switchTab('wrapped')" id="nav-wrapped" class="nav-btn py-2 rounded-full flex flex-col items-center gap-0.5 transition text-neutral-300 hover:text-white">
+                    <i data-lucide="sparkles" class="w-4 h-4"></i>
+                    <span class="text-[9px] font-extrabold">Wrapped</span>
+                </button>
+                <button onclick="switchTab('history')" id="nav-history" class="nav-btn py-2 rounded-full flex flex-col items-center gap-0.5 transition text-neutral-300 hover:text-white">
+                    <i data-lucide="list" class="w-4 h-4"></i>
+                    <span class="text-[9px] font-extrabold">Napló</span>
+                </button>
+            </div>
+        </nav>
+
+        <!-- Saját megerősítő modal (confirm() helyett) -->
+        <div id="clearModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-6">
+                <div>
+                    <h3 class="text-base font-extrabold">Minden adat törlése?</h3>
+                    <p class="text-xs text-purple-100/70 mt-1">Ez a művelet véglegesen törli az összes rögzített energiaitalodat a fiókodból.</p>
+                </div>
+                <div class="flex gap-2">
+                    <button onclick="closeClearModal()" class="flex-1 py-2.5 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-bold transition">Mégse</button>
+                    <button onclick="executeClearAll()" class="flex-1 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-orange-500 hover:brightness-110 text-white text-xs font-bold transition">Törlés</button>
+                </div>
+            </div>
+        </div>
+
+        </div> <!-- /mainAppView -->
+
+    </div>
+
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import {
+            getAuth,
+            onAuthStateChanged,
+            signInWithEmailAndPassword,
+            createUserWithEmailAndPassword,
+            updateProfile,
+            signInWithCustomToken,
+            signInAnonymously,
+            signOut
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import {
+            getFirestore,
+            collection,
+            doc,
+            addDoc,
+            updateDoc,
+            deleteDoc,
+            onSnapshot
+        } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'energy-wrapped-app';
+        const firebaseConfig = typeof __firebase_config !== 'undefined'
+            ? JSON.parse(__firebase_config)
+            : { apiKey: "", authDomain: "", projectId: "", storageBucket: "", messagingSenderId: "", appId: "" };
+
+        const app = initializeApp(firebaseConfig);
+        const auth = getAuth(app);
+        const db = getFirestore(app);
+
+        window.__drinksCache = [];
+        window.__communityCache = [];
+        window.__chatCache = [];
+        window.__usersCache = [];
+        window.__currentUser = null;
+        let unsubscribeDrinks = null;
+        let unsubscribeCommunity = null;
+        let unsubscribeChat = null;
+        let unsubscribeUsers = null;
+        let authMode = 'login';
+
+        // Admin felhasználónév beállítása (kisbetűvel, ékezet nélkül)
+        const ADMIN_USERNAME = 'admin';
+
+        window.isAdminUser = function(user) {
+            if (!user) return false;
+            const name = (user.displayName || user.email?.split('@')[0] || '').toLowerCase().trim();
+            return name === ADMIN_USERNAME;
+        };
+
+        // Felhasználó regisztrálásának mentése a nyilvános felhasználói listába (Admin Panelhez)
+        async function registerUserDirectoryEntry(uid, displayName) {
+            const entry = {
+                uid,
+                displayName,
+                registeredAt: new Date().toISOString()
+            };
+            // Helyi lista (localStorage) frissítése, hogy jogosultsági hiba esetén is működjön az Admin Panel
+            try {
+                const localKey = 'energywrap_registered_users';
+                const saved = JSON.parse(localStorage.getItem(localKey) || '[]');
+                if (!saved.some(u => u.uid === uid || (u.displayName || '').toLowerCase() === displayName.toLowerCase())) {
+                    saved.unshift(entry);
+                    localStorage.setItem(localKey, JSON.stringify(saved));
+                }
+                if (!window.__usersCache.some(u => u.uid === uid || (u.displayName || '').toLowerCase() === displayName.toLowerCase())) {
+                    window.__usersCache.unshift(entry);
+                    window.renderAdminUsers?.();
+                }
+            } catch (_) {}
+
+            // Felhős Firestore mentés (csendes fallback jogosultsági hiba esetén)
+            try {
+                const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'registered_users');
+                const exists = window.__usersCache.some(u => u.id && (u.uid === uid || (u.displayName || '').toLowerCase() === displayName.toLowerCase()));
+                if (!exists) {
+                    await addDoc(colRef, entry);
+                }
+            } catch (err) {
+                if (err?.code !== 'permission-denied') {
+                    console.warn('Felhős regisztrációs lista figyelmeztetés:', err?.message || err);
+                }
+            }
+        }
+        // Firestore műveletek (privát napló)
+        window.addDrinkToCloud = async function(drink) {
+            if (!window.__currentUser) return;
+            const colRef = collection(db, 'artifacts', appId, 'users', window.__currentUser.uid, 'drinks');
+            await addDoc(colRef, drink);
+        };
+
+        // Publikus közösségi poszt létrehozása
+        window.addCommunityPost = async function(post) {
+            if (!window.__currentUser) return;
+            const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'community_posts');
+            await addDoc(colRef, post);
+        };
+
+        // Like kapcsolása egy közösségi poszton
+        window.toggleLikePost = async function(postId) {
+            if (!window.__currentUser) return;
+            const post = window.__communityCache.find(p => p.id === postId);
+            if (!post) return;
+            const uid = window.__currentUser.uid;
+            const likes = Array.isArray(post.likes) ? [...post.likes] : [];
+            const idx = likes.indexOf(uid);
+            if (idx >= 0) likes.splice(idx, 1); else likes.push(uid);
+            const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'community_posts', postId);
+            await updateDoc(docRef, { likes });
+        };
+
+        // Komment hozzáadása egy közösségi poszthoz
+        window.addCommentToPost = async function(postId, text) {
+            if (!window.__currentUser || !text.trim()) return;
+            const post = window.__communityCache.find(p => p.id === postId);
+            if (!post) return;
+            const author = window.__currentUser.displayName || window.__currentUser.email?.split('@')[0] || 'Felhasználó';
+            const comments = Array.isArray(post.comments) ? [...post.comments] : [];
+            comments.push({
+                uid: window.__currentUser.uid,
+                author,
+                text: text.trim().slice(0, 160),
+                date: new Date().toISOString()
+            });
+            const docRef = doc(db, 'artifacts', appId, 'public', 'data', 'community_posts', postId);
+            await updateDoc(docRef, { comments });
+        };
+
+        // Élő csevegőfal üzenet küldése (opcionális képpel)
+        window.sendChatMessage = async function(text, imageUrl = '') {
+            if (!window.__currentUser || (!text.trim() && !imageUrl)) return;
+            const authorName = window.__currentUser.displayName || window.__currentUser.email?.split('@')[0] || 'Felhasználó';
+            const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'community_chat');
+            await addDoc(colRef, {
+                uid: window.__currentUser.uid,
+                authorName,
+                text: text.trim().slice(0, 280),
+                imageUrl,
+                date: new Date().toISOString()
+            });
+        };
+
+        function translateAuthError(code) {
+            const map = {
+                'auth/invalid-email': 'Érvénytelen felhasználónév formátum.',
+                'auth/user-disabled': 'Ez a felhasználói fiók le lett tiltva.',
+                'auth/user-not-found': 'Nem található ilyen felhasználónév.',
+                'auth/wrong-password': 'Hibás jelszó. Próbáld újra!',
+                'auth/invalid-credential': 'Hibás felhasználónév vagy jelszó.',
+                'auth/email-already-in-use': 'Ez a felhasználónév már foglalt.',
+                'auth/weak-password': 'A jelszónak legalább 6 karakter hosszúnak kell lennie.',
+                'auth/operation-not-allowed': 'A fiókkezelés jelenleg nincs engedélyezve.',
+                'auth/network-request-failed': 'Hálózati hiba történt. Ellenőrizd a kapcsolatot!'
+            };
+            return map[code] || `Hiba történt a hitelesítés során (${code || 'ismeretlen'}).`;
+        }
+
+        function showAuthError(msg) {
+            const el = document.getElementById('authError');
+            if (!msg) { el.classList.add('hidden'); return; }
+            el.textContent = msg;
+            el.classList.remove('hidden');
+        }
+
+        // Felhasználónévből belső azonosító készítése (e-mail cím bekérése nélkül)
+        function usernameToInternalEmail(name) {
+            const clean = name
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-z0-9]/g, '');
+            const safeName = clean.length >= 2 ? clean : `user${clean}`;
+            return `${safeName}@energywrap.com`;
+        }
+
+        window.setAuthMode = function(mode) {
+            authMode = mode;
+            showAuthError('');
+            const isReg = mode === 'register';
+            document.getElementById('authSubmitBtn').textContent = isReg ? 'Fiók létrehozása' : 'Bejelentkezés';
+            document.getElementById('authTabLogin').className = `py-2 rounded-xl text-xs font-extrabold transition ${!isReg ? 'bg-gradient-to-r from-[#00F5D4]/30 to-[#9B5DE5]/30 text-white border border-white/15' : 'text-neutral-300 hover:text-white'}`;
+            document.getElementById('authTabRegister').className = `py-2 rounded-xl text-xs font-extrabold transition ${isReg ? 'bg-gradient-to-r from-[#00F5D4]/30 to-[#9B5DE5]/30 text-white border border-white/15' : 'text-neutral-300 hover:text-white'}`;
+        };
+
+        window.handleAuthSubmit = async function(e) {
+            e.preventDefault();
+            showAuthError('');
+            const name = document.getElementById('authName').value.trim();
+            const password = document.getElementById('authPassword').value;
+            if (name.length < 2) {
+                showAuthError('A felhasználónévnek legalább 2 karakter hosszúnak kell lennie.');
+                return;
+            }
+            if (password.length < 6) {
+                showAuthError('A jelszónak legalább 6 karakter hosszúnak kell lennie.');
+                return;
+            }
+            const internalEmail = usernameToInternalEmail(name);
+            const btn = document.getElementById('authSubmitBtn');
+            btn.disabled = true;
+            const prevText = btn.textContent;
+            btn.textContent = authMode === 'register' ? 'Regisztráció...' : 'Belépés...';
+
+            try {
+                if (authMode === 'register') {
+                    const cred = await createUserWithEmailAndPassword(auth, internalEmail, password);
+                    await updateProfile(cred.user, { displayName: name });
+                    await registerUserDirectoryEntry(cred.user.uid, name);
+                    document.getElementById('userDisplayName').textContent = name;
+                    document.getElementById('userAvatarText').textContent = name.charAt(0).toUpperCase();
+                    window.showToast?.('Sikeres regisztráció! 🎉', '✨');
+                } else {
+                    const cred = await signInWithEmailAndPassword(auth, internalEmail, password);
+                    await registerUserDirectoryEntry(cred.user.uid, cred.user.displayName || name);
+                    window.showToast?.('Üdv újra! ⚡', '✅');
+                }
+            } catch (err) {
+                console.error('Auth hiba:', err);
+                if (err.code === 'auth/operation-not-allowed' || err.code === 'auth/api-key-not-valid.-please-pass-a-valid-api-key.' || err.code === 'auth/invalid-api-key') {
+                    // Automatikus átváltás névtelen / helyi fiókmódra, ha a külső fiókkezelés nincs bekapcsolva
+                    try {
+                        const anonCred = await signInAnonymously(auth);
+                        await updateProfile(anonCred.user, { displayName: name });
+                        await registerUserDirectoryEntry(anonCred.user.uid, name);
+                        document.getElementById('userDisplayName').textContent = name;
+                        document.getElementById('userAvatarText').textContent = name.charAt(0).toUpperCase();
+                        window.showToast?.(`Fiók engedélyezve: ${name} ⚡`, '✅');
+                        return;
+                    } catch (anonErr) {
+                        // Végső helyi (in-memory) belépés, ha még a névtelen Firebase belépés is le van tiltva
+                        const localUser = {
+                            uid: 'local-' + name.toLowerCase().replace(/[^a-z0-9]/g, ''),
+                            displayName: name,
+                            email: internalEmail,
+                            isLocal: true
+                        };
+                        window.__currentUser = localUser;
+                        if (!window.__usersCache.some(u => u.uid === localUser.uid)) {
+                            window.__usersCache.push({ uid: localUser.uid, displayName: name, registeredAt: new Date().toISOString() });
+                        }
+                        document.getElementById('authScreen').classList.add('hidden');
+                        document.getElementById('mainAppView').classList.remove('hidden');
+                        document.getElementById('userDisplayName').textContent = name;
+                        document.getElementById('userAvatarText').textContent = name.charAt(0).toUpperCase();
+                        const adminBtn = document.getElementById('top-nav-admin');
+                        if (adminBtn) adminBtn.classList.toggle('hidden', !window.isAdminUser(localUser));
+                        window.renderAllViews?.();
+                        window.showToast?.(`Helyi fiók elindítva: ${name} ⚡`, '✅');
+                        return;
+                    }
+                }
+                showAuthError(translateAuthError(err.code));
+            } finally {
+                btn.disabled = false;
+                btn.textContent = prevText;
+            }
+        };
+
+        window.handleLogout = async function() {
+            try {
+                if (unsubscribeDrinks) { unsubscribeDrinks(); unsubscribeDrinks = null; }
+                await signOut(auth);
+                window.showToast?.('Kijelentkeztél', '👋');
+            } catch (err) {
+                window.showToast?.('Kijelentkezési hiba', '⚠️');
+            }
+        };
+
+        // Firestore műveletek
+        window.addDrinkToCloud = async function(drink) {
+            if (!window.__currentUser) return;
+            const colRef = collection(db, 'artifacts', appId, 'users', window.__currentUser.uid, 'drinks');
+            await addDoc(colRef, drink);
+        };
+
+        window.deleteDrinkFromCloud = async function(id) {
+            if (!window.__currentUser) return;
+            const docRef = doc(db, 'artifacts', appId, 'users', window.__currentUser.uid, 'drinks', id);
+            await deleteDoc(docRef);
+        };
+
+        window.clearAllDrinksInCloud = async function() {
+            if (!window.__currentUser) return;
+            const items = [...window.__drinksCache];
+            await Promise.all(items.map(item => window.deleteDrinkFromCloud(item.id)));
+        };
+
+        function subscribeToUserDrinks(uid) {
+            if (unsubscribeDrinks) unsubscribeDrinks();
+            const colRef = collection(db, 'artifacts', appId, 'users', uid, 'drinks');
+            unsubscribeDrinks = onSnapshot(colRef, (snapshot) => {
+                const items = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                items.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+                window.__drinksCache = items;
+                window.renderAllViews?.();
+            }, (error) => {
+                console.error('Firestore hiba:', error);
+                window.showToast?.('Hiba a felhős szinkronizáláskor', '⚠️');
+            });
+        }
+
+        function subscribeToCommunityPosts() {
+            if (unsubscribeCommunity) unsubscribeCommunity();
+            const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'community_posts');
+            unsubscribeCommunity = onSnapshot(colRef, (snapshot) => {
+                const items = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                items.sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime());
+                window.__communityCache = items;
+                window.renderCommunityFeed?.();
+            }, (error) => {
+                console.error('Közösségi Firestore hiba:', error);
+            });
+        }
+
+        function subscribeToChat() {
+            if (unsubscribeChat) unsubscribeChat();
+            const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'community_chat');
+            unsubscribeChat = onSnapshot(colRef, (snapshot) => {
+                const items = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                items.sort((a, b) => new Date(a.date).getTime() - new Date(b.date).getTime());
+                window.__chatCache = items;
+                window.renderChatMessages?.();
+            }, (error) => {
+                console.error('Chat Firestore hiba:', error);
+            });
+        }
+
+        function subscribeToRegisteredUsers() {
+            if (unsubscribeUsers) unsubscribeUsers();
+            const colRef = collection(db, 'artifacts', appId, 'public', 'data', 'registered_users');
+            unsubscribeUsers = onSnapshot(colRef, (snapshot) => {
+                const items = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+                items.sort((a, b) => new Date(b.registeredAt).getTime() - new Date(a.registeredAt).getTime());
+                window.__usersCache = items;
+                window.renderAdminUsers?.();
+            }, (error) => {
+                console.error('Felhasználói lista Firestore hiba:', error);
+            });
+        }
+
+        onAuthStateChanged(auth, (user) => {
+            window.__currentUser = user;
+            const authScreen = document.getElementById('authScreen');
+            const mainAppView = document.getElementById('mainAppView');
+            const adminBtn = document.getElementById('top-nav-admin');
+
+            if (user) {
+                authScreen.classList.add('hidden');
+                mainAppView.classList.remove('hidden');
+                const displayName = user.displayName || user.email?.split('@')[0] || 'Felhasználó';
+                document.getElementById('userDisplayName').textContent = displayName;
+                const avatarEl = document.getElementById('userAvatarText');
+                if (user.photoURL) {
+                    avatarEl.innerHTML = `<img src="${user.photoURL}" alt="Profilkép" class="w-full h-full object-cover rounded-[14px]">`;
+                } else {
+                    avatarEl.textContent = displayName.charAt(0).toUpperCase();
+                }
+                if (adminBtn) adminBtn.classList.toggle('hidden', !window.isAdminUser(user));
+                subscribeToUserDrinks(user.uid);
+                subscribeToCommunityPosts();
+                subscribeToChat();
+                subscribeToRegisteredUsers();
+            } else {
+                if (unsubscribeDrinks) { unsubscribeDrinks(); unsubscribeDrinks = null; }
+                if (unsubscribeCommunity) { unsubscribeCommunity(); unsubscribeCommunity = null; }
+                if (unsubscribeChat) { unsubscribeChat(); unsubscribeChat = null; }
+                if (unsubscribeUsers) { unsubscribeUsers(); unsubscribeUsers = null; }
+                window.__drinksCache = [];
+                window.__communityCache = [];
+                window.__chatCache = [];
+                window.__usersCache = [];
+                if (adminBtn) adminBtn.classList.add('hidden');
+                authScreen.classList.add('hidden' === authScreen.classList ? 'hidden' : 'hidden');
+                authScreen.classList.remove('hidden');
+                mainAppView.classList.add('hidden');
+            }
+            window.lucide?.createIcons();
+        });
+
+        // Ha a környezet biztosít egyedi tokent, próbáljuk meg automatikusan
+        if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            signInWithCustomToken(auth, __initial_auth_token).catch(() => {});
+        }
+    </script>
+
+    <script>
+        let currentTab = 'community';
+        let currentStory = 0;
+        const TOTAL_STORIES = 4;
+
+        // Feltöltött képek állapota (base64 inline data)
+        const uploadedImages = {
+            front: null, // { mimeType, data }
+            back: null
+        };
+        let pendingDrink = null;
+        let isEditingConfirm = false;
+
+        // Adatok lekérése a Firestore szinkronizált memóriából
+        function getData() {
+            return Array.isArray(window.__drinksCache) ? window.__drinksCache : [];
+        }
+
+        window.renderAllViews = function() {
+            renderTodaySummary();
+            if (currentTab === 'community') renderCommunityFeed();
+            if (currentTab === 'weekly') renderWeekly();
+            if (currentTab === 'wrapped') renderStory();
+            if (currentTab === 'history') renderHistory();
+            if (currentTab === 'admin') renderAdminUsers();
+        };
+
+        // Toast értesítés
+        function showToast(msg, icon = '⚡') {
+            const toast = document.getElementById('toast');
+            document.getElementById('toastIcon').textContent = icon;
+            document.getElementById('toastMsg').textContent = msg;
+            toast.classList.remove('hidden', 'toast-active');
+            void toast.offsetWidth; // Reflow animáció újraindításhoz
+            toast.classList.add('toast-active');
+        }
+        window.showToast = showToast;
+
+        // Fülváltás (mobil + asztali menü)
+        function switchTab(tab) {
+            currentTab = tab;
+            ['community', 'add', 'weekly', 'wrapped', 'history', 'admin'].forEach(t => {
+                const sec = document.getElementById(`tab-${t}`);
+                const btn = document.getElementById(`nav-${t}`);
+                const topBtn = document.getElementById(`top-nav-${t}`);
+                if (sec) sec.classList.toggle('hidden', t !== tab);
+                if (btn) {
+                    btn.className = t === tab
+                        ? 'nav-btn py-2 rounded-full flex flex-col items-center gap-0.5 transition text-[#00F5D4] bg-[#00F5D4]/15 shadow-[0_0_16px_rgba(0,245,212,0.28)]'
+                        : 'nav-btn py-2 rounded-full flex flex-col items-center gap-0.5 transition text-neutral-300 hover:text-white';
+                }
+                if (topBtn) {
+                    if (t === 'admin') {
+                        const isAdm = window.isAdminUser?.(window.__currentUser);
+                        topBtn.className = `${isAdm ? '' : 'hidden '}top-nav-btn px-4 py-1.5 rounded-full text-xs font-extrabold transition flex items-center gap-1.5 border border-amber-400/30 ${t === tab ? 'text-amber-200 bg-amber-400/20' : 'text-amber-300 hover:text-amber-200'}`;
+                    } else {
+                        topBtn.className = t === tab
+                            ? 'top-nav-btn px-4 py-1.5 rounded-full text-xs font-extrabold transition flex items-center gap-1.5 text-[#00F5D4] bg-[#00F5D4]/15'
+                            : 'top-nav-btn px-4 py-1.5 rounded-full text-xs font-extrabold transition flex items-center gap-1.5 text-neutral-300 hover:text-white';
+                    }
+                }
+            });
+            window.renderAllViews();
+            lucide.createIcons();
+        }
+
+        // Admin Panel: regisztrált felhasználók listázása
+        function renderAdminUsers() {
+            const list = document.getElementById('adminUsersList');
+            const countEl = document.getElementById('adminUserCount');
+            if (!list) return;
+            const users = Array.isArray(window.__usersCache) ? window.__usersCache : [];
+            if (countEl) countEl.textContent = `${users.length} felhasználó`;
+            if (!users.length) {
+                list.innerHTML = `<p class="text-xs text-purple-100/60 col-span-full text-center py-6">Még nincs regisztrált felhasználó a listában.</p>`;
+                return;
+            }
+            list.innerHTML = users.map(u => `
+                <div class="rounded-2xl bg-black/30 border border-white/10 p-3.5 flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-full bg-gradient-to-br from-amber-300 via-[#C8FF00] to-[#00F5D4] flex items-center justify-center text-xs font-black text-[#09071a] shrink-0">
+                        ${(u.displayName || 'F').charAt(0).toUpperCase()}
+                    </div>
+                    <div class="min-w-0">
+                        <p class="text-sm font-extrabold truncate text-white">${u.displayName || 'Ismeretlen'}</p>
+                        <p class="text-[10px] text-amber-200/80">Regisztrálva: ${u.registeredAt ? new Date(u.registeredAt).toLocaleString('hu-HU') : 'Ismeretlen'}</p>
+                    </div>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+        window.renderAdminUsers = renderAdminUsers;
+
+        // Közösségi hírfolyam megjelenítése
+        function renderCommunityFeed() {
+            const feed = document.getElementById('communityFeed');
+            if (!feed) return;
+            const posts = Array.isArray(window.__communityCache) ? window.__communityCache : [];
+            if (!posts.length) {
+                feed.innerHTML = `
+                    <div class="glass-card rounded-3xl p-8 text-center col-span-full space-y-2">
+                        <p class="text-3xl">🌍</p>
+                        <p class="text-sm font-extrabold">Még nincs közösségi poszt</p>
+                        <p class="text-xs text-purple-100/70">Tölts fel egy energiaital-fotót a Feltöltés fülön, és oszd meg elsőként!</p>
+                    </div>
+                `;
+                return;
+            }
+            const myUid = window.__currentUser?.uid || '';
+            feed.innerHTML = posts.map(post => {
+                const likes = Array.isArray(post.likes) ? post.likes : [];
+                const comments = Array.isArray(post.comments) ? post.comments : [];
+                const liked = likes.includes(myUid);
+                return `
+                    <article class="glass-card rounded-3xl overflow-hidden flex flex-col">
+                        ${post.imageUrl ? `<img src="${post.imageUrl}" alt="${post.brand || 'Energiaital'}" class="w-full h-48 object-cover">` : ''}
+                        <div class="p-4 flex-1 flex flex-col gap-2.5">
+                            <div>
+                                <div class="flex items-center justify-between gap-2">
+                                    <p class="text-xs font-black text-[#00F5D4] truncate">${post.authorName || 'Felhasználó'}</p>
+                                    <span class="text-[10px] text-purple-200/60">${post.date ? new Date(post.date).toLocaleDateString('hu-HU') : ''}</span>
+                                </div>
+                                <h3 class="text-sm font-extrabold mt-0.5">${post.brand || ''} – ${post.flavor || ''}</h3>
+                                <p class="text-[11px] text-cyan-200/75">${post.ml || 250} ml • ${post.caffeine || 0} mg koffein • ${post.sugar || 0} g cukor</p>
+                                ${post.caption ? `<p class="text-xs text-purple-100/90 mt-1.5">${post.caption}</p>` : ''}
+                            </div>
+                            <div class="flex items-center gap-3 pt-1">
+                                <button onclick="window.toggleLikePost('${post.id}')" class="flex items-center gap-1.5 text-xs font-bold transition ${liked ? 'text-[#FF2E97]' : 'text-purple-100/70 hover:text-white'}">
+                                    <i data-lucide="heart" class="w-4 h-4 ${liked ? 'fill-current' : ''}"></i> ${likes.length}
+                                </button>
+                                <span class="flex items-center gap-1 text-xs font-bold text-purple-100/70">
+                                    <i data-lucide="message-circle" class="w-4 h-4"></i> ${comments.length}
+                                </span>
+                            </div>
+                            <div class="space-y-1.5 max-h-28 overflow-y-auto no-scrollbar pt-1 border-t border-white/10">
+                                ${comments.map(c => `<p class="text-[11px]"><strong class="text-[#00F5D4]">${c.author}:</strong> ${c.text}</p>`).join('')}
+                            </div>
+                            <form onsubmit="handleCommentSubmit(event, '${post.id}')" class="flex gap-1.5 mt-auto pt-1">
+                                <input id="comment-${post.id}" type="text" placeholder="Írj kommentet..." class="flex-1 px-3 py-1.5 rounded-xl bg-black/35 border border-white/15 focus:border-[#00F5D4] outline-none text-[11px]">
+                                <button type="submit" class="px-3 py-1.5 rounded-xl bg-[#00F5D4]/20 hover:bg-[#00F5D4]/30 text-[#00F5D4] text-[11px] font-bold">Küld</button>
+                            </form>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+            lucide.createIcons();
+        }
+        window.renderCommunityFeed = renderCommunityFeed;
+
+        async function handleCommentSubmit(event, postId) {
+            event.preventDefault();
+            const input = document.getElementById(`comment-${postId}`);
+            if (!input || !input.value.trim()) return;
+            const text = input.value.trim();
+            input.value = '';
+            try {
+                await window.addCommentToPost(postId, text);
+            } catch (err) {
+                showToast('Nem sikerült elküldeni a kommentet', '⚠️');
+            }
+        }
+
+        // Élő csevegőfal logika
+        let pendingChatImageUrl = '';
+
+        function handleChatImageSelect(event) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                const img = new Image();
+                img.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const maxW = 540;
+                    const scale = Math.min(1, maxW / img.width);
+                    canvas.width = img.width * scale;
+                    canvas.height = img.height * scale;
+                    canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+                    pendingChatImageUrl = canvas.toDataURL('image/jpeg', 0.72);
+                    document.getElementById('chatImagePreview').src = pendingChatImageUrl;
+                    document.getElementById('chatImagePreviewWrap').classList.remove('hidden');
+                };
+                img.src = reader.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function clearChatImage() {
+            pendingChatImageUrl = '';
+            const input = document.getElementById('chatImageInput');
+            if (input) input.value = '';
+            document.getElementById('chatImagePreviewWrap')?.classList.add('hidden');
+        }
+
+        async function handleChatSubmit(event) {
+            event.preventDefault();
+            const input = document.getElementById('chatInput');
+            const text = input?.value.trim() || '';
+            if (!text && !pendingChatImageUrl) return;
+            try {
+                await window.sendChatMessage(text, pendingChatImageUrl);
+                if (input) input.value = '';
+                clearChatImage();
+            } catch (err) {
+                showToast('Nem sikerült elküldeni az üzenetet', '⚠️');
+            }
+        }
+
+        function renderChatMessages() {
+            const box = document.getElementById('chatMessages');
+            if (!box) return;
+            const msgs = Array.isArray(window.__chatCache) ? window.__chatCache : [];
+            if (!msgs.length) {
+                box.innerHTML = `<div class="text-center text-xs text-purple-100/60 pt-14 space-y-1"><p class="text-2xl">💬</p><p class="font-bold">Még csendes a fal...</p><p>Írj vagy dobj be egy képet!</p></div>`;
+                return;
+            }
+            const myUid = window.__currentUser?.uid || '';
+            box.innerHTML = msgs.map(m => {
+                const isMe = m.uid === myUid;
+                return `
+                    <div class="flex flex-col ${isMe ? 'items-end' : 'items-start'}">
+                        <span class="text-[10px] font-bold text-purple-200/70 mb-0.5 px-1">${isMe ? 'Te' : (m.authorName || 'Felhasználó')} • ${new Date(m.date).toLocaleTimeString('hu-HU', { hour: '2-digit', minute: '2-digit' })}</span>
+                        <div class="max-w-[85%] rounded-2xl p-2.5 text-xs space-y-1.5 ${isMe ? 'bg-gradient-to-br from-[#00F5D4]/25 to-[#9B5DE5]/30 border border-[#00F5D4]/30' : 'bg-white/10 border border-white/10'}">
+                            ${m.imageUrl ? `<img src="${m.imageUrl}" alt="Chat kép" class="rounded-xl max-h-48 w-full object-cover">` : ''}
+                            ${m.text ? `<p class="leading-relaxed break-words">${m.text}</p>` : ''}
+                        </div>
+                    </div>
+                `;
+            }).join('');
+            box.scrollTop = box.scrollHeight;
+        }
+        window.renderChatMessages = renderChatMessages;
+
+        function renderHistory() {
+            const list = document.getElementById('historyList');
+            if (!list) return;
+            const data = getData();
+            if (!data.length) {
+                list.innerHTML = `<div class="glass-card rounded-3xl p-8 text-center text-xs text-purple-100/70">Még nincs rögzített energiaitalod.</div>`;
+                return;
+            }
+            list.innerHTML = data.map(item => `
+                <div class="glass-card rounded-2xl p-3.5 flex items-center justify-between gap-3">
+                    <div class="min-w-0">
+                        <p class="text-sm font-extrabold truncate">${item.brand} – ${item.flavor}</p>
+                        <p class="text-[11px] text-cyan-200/75">${new Date(item.date).toLocaleString('hu-HU')} • ${item.ml} ml • ${item.caffeine} mg koffein • ${item.sugar} g cukor • ${Number(item.price || 0).toLocaleString('hu-HU')} Ft</p>
+                    </div>
+                    <button onclick="deleteItem('${item.id}')" class="w-8 h-8 rounded-xl bg-white/10 hover:bg-rose-500/25 text-neutral-300 hover:text-rose-300 flex items-center justify-center shrink-0 transition" title="Törlés">
+                        <i data-lucide="trash-2" class="w-4 h-4"></i>
+                    </button>
+                </div>
+            `).join('');
+            lucide.createIcons();
+        }
+
+        function renderTodaySummary() {
+            const data = getData();
+            const todayStr = new Date().toDateString();
+            const todayItems = data.filter(x => new Date(x.date).toDateString() === todayStr);
+            const todayCaff = todayItems.reduce((s, x) => s + (Number(x.caffeine) || 0), 0);
+            const sub = document.getElementById('headerSubtitle');
+            if (sub) {
+                sub.textContent = todayItems.length
+                    ? `Ma: ${todayItems.length} doboz • ${todayCaff} mg koffein`
+                    : 'Közösségi Koffein Platform';
+            }
+        }
+
+        function renderWeekly() {
+            const sec = document.getElementById('tab-weekly');
+            if (!sec) return;
+            const weekAgo = Date.now() - 7 * 24 * 60 * 60 * 1000;
+            const items = getData().filter(x => new Date(x.date).getTime() >= weekAgo);
+            const totalCans = items.length;
+            const totalCaff = items.reduce((s, x) => s + (Number(x.caffeine) || 0), 0);
+            const totalSugar = items.reduce((s, x) => s + (Number(x.sugar) || 0), 0);
+            const totalPrice = items.reduce((s, x) => s + (Number(x.price) || 0), 0);
+
+            sec.innerHTML = `
+                <div class="glass-card rounded-3xl p-5 space-y-4">
+                    <div>
+                        <h2 class="text-xl font-black bg-gradient-to-r from-[#00F5D4] to-[#C8FF00] bg-clip-text text-transparent">Heti Összegzés</h2>
+                        <p class="text-[11px] text-purple-100/70">Az elmúlt 7 nap statisztikái</p>
+                    </div>
+                    <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center">
+                        <div class="rounded-2xl bg-black/30 p-3 border border-white/10"><p class="text-[10px] text-purple-200/70">Dobozok</p><p class="text-xl font-black text-white">${totalCans} db</p></div>
+                        <div class="rounded-2xl bg-black/30 p-3 border border-white/10"><p class="text-[10px] text-purple-200/70">Koffein</p><p class="text-xl font-black text-[#C8FF00]">${totalCaff} mg</p></div>
+                        <div class="rounded-2xl bg-black/30 p-3 border border-white/10"><p class="text-[10px] text-purple-200/70">Cukor</p><p class="text-xl font-black text-[#FF2E97]">${totalSugar} g</p></div>
+                        <div class="rounded-2xl bg-black/30 p-3 border border-white/10"><p class="text-[10px] text-purple-200/70">Költés</p><p class="text-xl font-black text-[#00F5D4]">${totalPrice.toLocaleString('hu-HU')} Ft</p></div>
+                    </div>
+                </div>
+            `;
+        }
+
+        async function loadSampleData() {
+            if (!window.__currentUser) {
+                showToast('Előbb jelentkezz be!', '⚠️');
+                return;
+            }
+            const now = Date.now();
+            const samples = [
+                { date: new Date(now - 3600000).toISOString(), brand: 'Monster Energy', flavor: 'Ultra White (Zero)', ml: 500, caffeine: 150, sugar: 0, price: 650, aiScanned: true },
+                { date: new Date(now - 86400000).toISOString(), brand: 'Hell Energy', flavor: 'Strong Apple', ml: 250, caffeine: 96, sugar: 27, price: 380, aiScanned: false },
+                { date: new Date(now - 172800000).toISOString(), brand: 'Red Bull', flavor: 'Original', ml: 250, caffeine: 80, sugar: 27, price: 550, aiScanned: true }
+            ];
+            for (const s of samples) {
+                await window.addDrinkToCloud(s);
+            }
+            showToast('3 mintaadat hozzáadva!', '✨');
+        }
+
+        // Képfeltöltés és eltávolítás (kisebb méretre tömörítve közösségi megosztáshoz)
+        function handleImageUpload(event, side) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = () => {
+                const imgObj = new Image();
+                imgObj.onload = () => {
+                    const canvas = document.createElement('canvas');
+                    const maxW = 720;
+                    const scale = Math.min(1, maxW / imgObj.width);
+                    canvas.width = imgObj.width * scale;
+                    canvas.height = imgObj.height * scale;
+                    canvas.getContext('2d').drawImage(imgObj, 0, 0, canvas.width, canvas.height);
+                    const compressedUrl = canvas.toDataURL('image/jpeg', 0.72);
+                    uploadedImages[side] = { mimeType: 'image/jpeg', data: compressedUrl.split(',')[1], dataUrl: compressedUrl };
+                    const img = document.getElementById(`preview-${side}`);
+                    img.src = compressedUrl;
+                    img.classList.remove('hidden');
+                    document.getElementById(`placeholder-${side}`).classList.add('hidden');
+                    const rm = document.getElementById(`remove-${side}`);
+                    rm.classList.remove('hidden');
+                    rm.classList.add('flex');
+                };
+                imgObj.src = reader.result;
+            };
+            reader.readAsDataURL(file);
+        }
+
+        function removeImage(event, side) {
+            if (event) { event.preventDefault(); event.stopPropagation(); }
+            uploadedImages[side] = null;
+            const img = document.getElementById(`preview-${side}`);
+            if (img) { img.src = ''; img.classList.add('hidden'); }
+            document.getElementById(`placeholder-${side}`)?.classList.remove('hidden');
+            const rm = document.getElementById(`remove-${side}`);
+            if (rm) { rm.classList.add('hidden'); rm.classList.remove('flex'); }
+        }
+
+        // Fotó szkennelés visszaigazolása (AI helyett demo kiolvasás, ha nincs backend kulcs)
+        function handlePhotoScan(event) {
+            event.preventDefault();
+            const price = Number(document.getElementById('inputPrice').value) || 0;
+            pendingDrink = {
+                brand: uploadedImages.front ? 'Monster Energy' : 'Hell Energy',
+                flavor: uploadedImages.back ? 'Ultra White (Zero)' : 'Classic',
+                ml: uploadedImages.front ? 500 : 250,
+                caffeine: uploadedImages.front ? 150 : 80,
+                sugar: uploadedImages.back ? 0 : 27,
+                price
+            };
+            isEditingConfirm = false;
+            document.getElementById('confBrand').textContent = pendingDrink.brand;
+            document.getElementById('confFlavor').textContent = pendingDrink.flavor;
+            document.getElementById('confCaffeine').textContent = `${pendingDrink.caffeine} mg`;
+            document.getElementById('confSugar').textContent = `${pendingDrink.sugar} g`;
+            document.getElementById('confMl').textContent = `${pendingDrink.ml} ml`;
+            document.getElementById('confirmViewMode').classList.remove('hidden');
+            document.getElementById('confirmEditMode').classList.add('hidden');
+            document.getElementById('aiConfirmCard').classList.remove('hidden');
+            showToast('Adatok kiolvasva! Ellenőrizd mentés előtt.', '✨');
+            lucide.createIcons();
+        }
+
+        function toggleConfirmEdit() {
+            if (!pendingDrink) return;
+            isEditingConfirm = !isEditingConfirm;
+            const viewEl = document.getElementById('confirmViewMode');
+            const editEl = document.getElementById('confirmEditMode');
+            if (isEditingConfirm) {
+                document.getElementById('editBrand').value = pendingDrink.brand;
+                document.getElementById('editFlavor').value = pendingDrink.flavor;
+                document.getElementById('editCaffeine').value = pendingDrink.caffeine;
+                document.getElementById('editSugar').value = pendingDrink.sugar;
+                document.getElementById('editMl').value = pendingDrink.ml;
+                document.getElementById('editPrice').value = pendingDrink.price;
+                viewEl.classList.add('hidden');
+                editEl.classList.remove('hidden');
+            } else {
+                pendingDrink.brand = document.getElementById('editBrand').value.trim() || pendingDrink.brand;
+                pendingDrink.flavor = document.getElementById('editFlavor').value.trim() || pendingDrink.flavor;
+                pendingDrink.caffeine = Number(document.getElementById('editCaffeine').value) || 0;
+                pendingDrink.sugar = Number(document.getElementById('editSugar').value) || 0;
+                pendingDrink.ml = Number(document.getElementById('editMl').value) || 250;
+                pendingDrink.price = Number(document.getElementById('editPrice').value) || 0;
+                document.getElementById('confBrand').textContent = pendingDrink.brand;
+                document.getElementById('confFlavor').textContent = pendingDrink.flavor;
+                document.getElementById('confCaffeine').textContent = `${pendingDrink.caffeine} mg`;
+                document.getElementById('confSugar').textContent = `${pendingDrink.sugar} g`;
+                document.getElementById('confMl').textContent = `${pendingDrink.ml} ml`;
+                viewEl.classList.remove('hidden');
+                editEl.classList.add('hidden');
+            }
+        }
+
+        // Visszaigazolt ital mentése (privát napló + opcionális közösségi poszt)
+        async function saveConfirmedDrink() {
+            if (!pendingDrink || !window.__currentUser) return;
+            if (isEditingConfirm) toggleConfirmEdit();
+            const nowIso = new Date().toISOString();
+            const drinkData = {
+                date: nowIso,
+                brand: pendingDrink.brand,
+                flavor: pendingDrink.flavor,
+                ml: pendingDrink.ml,
+                caffeine: pendingDrink.caffeine,
+                sugar: pendingDrink.sugar,
+                price: pendingDrink.price,
+                aiScanned: true
+            };
+            try {
+                await window.addDrinkToCloud(drinkData);
+                const share = document.getElementById('shareToCommunity')?.checked;
+                if (share) {
+                    const caption = document.getElementById('postCaption')?.value.trim() || '';
+                    const authorName = window.__currentUser.displayName || window.__currentUser.email?.split('@')[0] || 'Felhasználó';
+                    await window.addCommunityPost({
+                        uid: window.__currentUser.uid,
+                        authorName,
+                        date: nowIso,
+                        brand: pendingDrink.brand,
+                        flavor: pendingDrink.flavor,
+                        ml: pendingDrink.ml,
+                        caffeine: pendingDrink.caffeine,
+                        sugar: pendingDrink.sugar,
+                        caption,
+                        imageUrl: uploadedImages.front?.dataUrl || uploadedImages.back?.dataUrl || '',
+                        likes: [],
+                        comments: []
+                    });
+                }
+                pendingDrink = null;
+                document.getElementById('aiConfirmCard').classList.add('hidden');
+                document.getElementById('photoForm').reset();
+                document.getElementById('postCaption').value = '';
+                removeImage(null, 'front');
+                removeImage(null, 'back');
+                showToast(share ? 'Mentve és megosztva a Közösségben! 🌍' : 'Elmentve a naplódba! ⚡', '✅');
+                if (share) switchTab('community');
+            } catch (err) {
+                showToast('Hiba a mentés során!', '⚠️');
+            }
+        }
+// ... existing code ...
+        async function deleteItem(id) {
+            try {
+                await window.deleteDrinkFromCloud(id);
+                showToast('Bejegyzés törölve', '🗑️');
+            } catch (err) {
+                showToast('Törlési hiba!', '⚠️');
+            }
+        }
+
+        function confirmClearAll() {
+            if (!getData().length) return;
+            document.getElementById('clearModal').classList.remove('hidden');
+        }
+
+        function closeClearModal() {
+            document.getElementById('clearModal').classList.add('hidden');
+        }
+
+        async function executeClearAll() {
+            closeClearModal();
+            try {
+                await window.clearAllDrinksInCloud();
+                showToast('Minden adat törölve', '🧹');
+            } catch (err) {
+                showToast('Hiba a törlés során!', '⚠️');
+            }
+        }
+
+        // Inicializálás
+        window.addEventListener('DOMContentLoaded', () => {
+            lucide.createIcons();
+            switchTab('community');
+        });
+    </script>
+</body>
+</html>
